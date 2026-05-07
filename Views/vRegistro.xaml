@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ccascoExamen.Views.vRegistro"
+             Title="REGISTRO"
+            >
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label 
+            x:Name="LabelUsuarioConectado"
+            Text="Usuario conectado: "
+            FontSize="14"
+            HorizontalOptions="End" />
+
+        <Label 
+            Text="REGISTRO"
+            FontSize="20"
+            TextColor="Blue"
+            HorizontalTextAlignment="Center"
+            FontAttributes="Bold" />
+
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="15" ColumnSpacing="20">
+
+            <Label Text="FECHA" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="0" Grid.Column="0" />
+            <DatePicker x:Name="DatePickerFecha" Grid.Row="0" Grid.Column="1" />
+
+            <Label Text="PAIS" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="1" Grid.Column="0" />
+            <Picker x:Name="PickerPais" Title="PAISES" Grid.Row="1" Grid.Column="1" />
+
+            <Label Text="CIUDAD" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="2" Grid.Column="0" />
+            <Picker x:Name="PickerCiudad" Title="CIUDADES" Grid.Row="2" Grid.Column="1" />
+
+            <Label Text="Monto Inicial" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="3" Grid.Column="0" />
+            <Entry x:Name="EntryMontoInicial" Placeholder="INGRESE EL MONTO INICIAL" Keyboard="Numeric" Grid.Row="3" Grid.Column="1" />
+
+            <Label Text="Pago Mensual" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="4" Grid.Column="0" />
+            <Entry x:Name="EntryPagoMensual" IsReadOnly="True"  Grid.Row="4" Grid.Column="1" />
+
+        </Grid>
+
+        <Button 
+            Text="Calcular Pago mensual"
+            BackgroundColor="#7C3AED"
+            TextColor="White"
+            FontAttributes="Bold"
+            Clicked="OnCalcularPagoClicked" />
+
+        <BoxView HeightRequest="1" Color="#CCCCCC" Margin="0,10" />
+
+        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,*" RowSpacing="15" ColumnSpacing="10">
+
+            <Label Text="NOMBRE" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Row="0" Grid.Column="0" />
+            <Label Text="APELLIDO" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Row="0" Grid.Column="1" />
+            <Label Text="EDAD" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Row="0" Grid.Column="2" />
+
+            <Entry x:Name="EntryNombre" Placeholder="NOMBRE" Grid.Row="1" Grid.Column="0" />
+            <Entry x:Name="EntryApellido" Placeholder="APELLIDO" Grid.Row="1" Grid.Column="1" />
+            <Entry x:Name="EntryEdad" Placeholder="Edad" Keyboard="Numeric" Grid.Row="1" Grid.Column="2" />
+
+        </Grid>
+
+        <Button 
+            Text="Ver resumen"
+            BackgroundColor="#7C3AED"
+            TextColor="White"
+            FontAttributes="Bold"
+            Clicked="OnVerResumenClicked"
+            Margin="0,10,0,0" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

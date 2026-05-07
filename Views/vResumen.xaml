@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ccascoExamen.Views.vResumen"
+             Title="RESUMEN"
+             BackgroundColor="#FFFFFF">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <!-- Usuario Conectado -->
+        <Label 
+            x:Name="LabelUsuarioConectado"
+            Text="Usuario conectado: "
+            FontSize="16"
+            FontAttributes="Bold" />
+
+        <!-- Título RESUMEN -->
+        <Label 
+            Text="RESUMEN"
+            FontSize="20"
+            TextColor="Green"
+            HorizontalTextAlignment="Center"
+            FontAttributes="Bold" />
+
+        <!-- GRID: 9 filas - 2 columnas -->
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="12" ColumnSpacing="15">
+
+            <!-- Nombre -->
+            <Label Text="Nombre:" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="0" Grid.Column="0" />
+            <Label x:Name="LabelNombre" FontSize="14" VerticalOptions="Center" Grid.Row="0" Grid.Column="1" />
+
+            <!-- Apellido -->
+            <Label Text="Apellido:" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="1" Grid.Column="0" />
+            <Label x:Name="LabelApellido" FontSize="14" VerticalOptions="Center" Grid.Row="1" Grid.Column="1" />
+
+            <!-- Edad -->
+            <Label Text="Edad:" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="2" Grid.Column="0" />
+            <Label x:Name="LabelEdad" FontSize="14" VerticalOptions="Center" Grid.Row="2" Grid.Column="1" />
+
+            <!-- Fecha -->
+            <Label Text="Fecha:" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="3" Grid.Column="0" />
+            <Label x:Name="LabelFecha" FontSize="14" VerticalOptions="Center" Grid.Row="3" Grid.Column="1" />
+
+            <!-- Ciudad -->
+            <Label Text="Ciudad:" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="4" Grid.Column="0" />
+            <Label x:Name="LabelCiudad" FontSize="14" VerticalOptions="Center" Grid.Row="4" Grid.Column="1" />
+
+            <!-- País -->
+            <Label Text="País:" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="5" Grid.Column="0" />
+            <Label x:Name="LabelPais" FontSize="14" VerticalOptions="Center" Grid.Row="5" Grid.Column="1" />
+
+            <!-- Monto Inicial -->
+            <Label Text="Monto Inicial:" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="6" Grid.Column="0" />
+            <Label x:Name="LabelMontoInicial" FontSize="14" VerticalOptions="Center" Grid.Row="6" Grid.Column="1" />
+
+            <!-- Pago Mensual -->
+            <Label Text="Pago Mensual:" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="7" Grid.Column="0" />
+            <Label x:Name="LabelPagoMensual" FontSize="14" VerticalOptions="Center" Grid.Row="7" Grid.Column="1" />
+
+            <!-- Pago Total -->
+            <Label Text="Pago Total:" FontSize="14" FontAttributes="Bold" TextColor="Red" VerticalOptions="Center" Grid.Row="8" Grid.Column="0" />
+            <Label x:Name="LabelPagoTotal" FontSize="14" TextColor="Red" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="8" Grid.Column="1" />
+
+        </Grid>
+
+    </VerticalStackLayout>
+
+</ContentPage>
