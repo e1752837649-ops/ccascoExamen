@@ -4,7 +4,7 @@ namespace ccascoExamen.Views;
 
 public partial class vResumen : ContentPage
 {
-    private const int MESES_PAGO = 4;
+    private const int CUOTAS = 4;
 
     public vResumen()
     {
@@ -26,9 +26,11 @@ public partial class vResumen : ContentPage
         LabelMontoInicial.Text = DatosGlobales.MontoInicial ?? "-";
         LabelPagoMensual.Text = DatosGlobales.PagoMensual ?? "-";
 
-        if (decimal.TryParse(DatosGlobales.PagoMensual, out decimal pago))
+        // Pago Total = Monto Inicial + (Pago Mensual * 4 cuotas)
+        if (decimal.TryParse(DatosGlobales.MontoInicial, out decimal montoInicial) &&
+            decimal.TryParse(DatosGlobales.PagoMensual, out decimal pagoMensual))
         {
-            decimal pagoTotal = pago * MESES_PAGO;
+            decimal pagoTotal = montoInicial + (pagoMensual * CUOTAS);
             LabelPagoTotal.Text = pagoTotal.ToString("F2");
         }
     }

@@ -6,15 +6,17 @@
 
     <VerticalStackLayout Padding="20" Spacing="20">
 
+        <Image 
+            Source="https://pbs.twimg.com/profile_images/1610329408706908169/wkWxkbvt_400x400.jpg"
+            WidthRequest="100"                                  
+            HeightRequest="100"
+            HorizontalOptions="Center" />
+        
         <Label 
             Text="INICIAR SESIÓN"
             Style="{StaticResource TituloStyle}" />
         
-        <Image 
-            Source="dotnet_bot.png"
-            WidthRequest="100"                                  
-            HeightRequest="100"
-            HorizontalOptions="Center" />
+        
         
         <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="10" ColumnSpacing="10">
             

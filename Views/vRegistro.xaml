@@ -4,6 +4,7 @@
              x:Class="ccascoExamen.Views.vRegistro"
              Title="REGISTRO"
             >
+    <ScrollView>
 
     <VerticalStackLayout Padding="20" Spacing="15">
 
@@ -25,7 +26,7 @@
             <Label Text="FECHA" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="0" Grid.Column="0" />
             <DatePicker x:Name="DatePickerFecha" Grid.Row="0" Grid.Column="1" />
 
-            <Label Text="PAIS" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="1" Grid.Column="0" />
+            <Label Text="Paises" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="1" Grid.Column="0" />
             <Picker x:Name="PickerPais" Title="PAISES" Grid.Row="1" Grid.Column="1" />
 
             <Label Text="CIUDAD" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Grid.Row="2" Grid.Column="0" />
@@ -69,5 +70,7 @@
             Margin="0,10,0,0" />
 
     </VerticalStackLayout>
+
+    </ScrollView>
 
 </ContentPage>

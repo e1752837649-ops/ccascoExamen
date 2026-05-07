@@ -4,7 +4,8 @@ namespace ccascoExamen.Views;
 
 public partial class vRegistro : ContentPage
 {
-    private const decimal TASA_CALCULO = 0.04m;
+    private const decimal COSTO_CURSO = 1500m;
+    private const decimal PORCENTAJE_CUOTA = 0.04m;
 
     public vRegistro()
     {
@@ -48,14 +49,15 @@ public partial class vRegistro : ContentPage
 
     private void OnCalcularPagoClicked(object sender, EventArgs e)
     {
-        if (decimal.TryParse(EntryMontoInicial.Text, out decimal monto) && monto > 0)
+        if (decimal.TryParse(EntryMontoInicial.Text, out decimal montoInicial) && montoInicial > 0 && montoInicial <= COSTO_CURSO)
         {
-            decimal pagoMensual = monto * TASA_CALCULO;
+            decimal resto = COSTO_CURSO - montoInicial;
+            decimal pagoMensual = (resto / 4) * (1 + PORCENTAJE_CUOTA);
             EntryPagoMensual.Text = pagoMensual.ToString("F2");
         }
         else
         {
-            DisplayAlertAsync("Error", "Ingrese un monto válido", "OK");
+            DisplayAlertAsync("Error", $"Ingrese un monto válido (entre 0 y {COSTO_CURSO})", "OK");
         }
     }
 
@@ -82,7 +84,6 @@ public partial class vRegistro : ContentPage
         DatosGlobales.MontoInicial = EntryMontoInicial.Text;
         DatosGlobales.PagoMensual = EntryPagoMensual.Text;
 
-        Navigation.PushAsync(new vResumen());
-
+        await Navigation.PushAsync(new vResumen());
     }
 }

@@ -23,7 +23,7 @@ public partial class vLogin : ContentPage
         if (UsuariosValidos.TryGetValue(usuario, out var password) && password == contrasena)
         {
             DatosGlobales.UsuarioConectado = usuario;
-            Navigation.PushAsync(new vRegistro());
+            await Navigation.PushAsync(new vRegistro());
         }
         else
         {
